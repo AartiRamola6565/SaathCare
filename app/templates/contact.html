@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Contact | {{ brand.name }}{% endblock %}
+{% block content %}
+<section class="grid gap-10 py-10 lg:grid-cols-[1.2fr_0.8fr]">
+  <div class="rounded-3xl bg-white p-10 shadow-lg shadow-slate-200">
+    <p class="text-sm uppercase tracking-[0.2em] text-rose-500">Contact</p>
+    <h1 class="mt-4 text-4xl font-semibold text-slate-900">Reach out with questions or partnership requests.</h1>
+    <p class="mt-4 text-slate-600">We’re here for early access interest, pilot enquiries, and support for families planning long-distance care.</p>
+
+    <form action="/contact" method="post" class="mt-8 space-y-6">
+      <input type="hidden" name="honeypot" value="" />
+      <div class="grid gap-6 md:grid-cols-2">
+        <label class="block">
+          <span class="text-sm font-medium text-slate-700">Name</span>
+          <input type="text" name="name" required class="mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3" />
+        </label>
+        <label class="block">
+          <span class="text-sm font-medium text-slate-700">Email</span>
+          <input type="email" name="email" required class="mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3" />
+        </label>
+      </div>
+      <label class="block">
+        <span class="text-sm font-medium text-slate-700">Message</span>
+        <textarea name="message" rows="5" required class="mt-2 w-full rounded-3xl border border-slate-200 bg-slate-50 px-4 py-3"></textarea>
+      </label>
+      <button type="submit" class="inline-flex items-center justify-center rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800">Send message</button>
+    </form>
+  </div>
+  <div class="space-y-6 rounded-3xl bg-slate-900 p-10 text-white">
+    <div>
+      <p class="text-sm uppercase tracking-[0.2em] text-rose-300">Email</p>
+      <p class="mt-3 text-lg">{{ contact.email }}</p>
+    </div>
+    <div>
+      <p class="text-sm uppercase tracking-[0.2em] text-rose-300">Phone</p>
+      <p class="mt-3 text-lg">{{ contact.phone }}</p>
+    </div>
+    <div>
+      <p class="text-sm uppercase tracking-[0.2em] text-rose-300">WhatsApp</p>
+      <p class="mt-3 text-lg">{{ contact.whatsapp }}</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

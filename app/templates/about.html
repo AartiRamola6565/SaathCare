@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}About | {{ brand.name }}{% endblock %}
+{% block content %}
+<section class="space-y-8 py-10">
+  <div class="rounded-3xl bg-white p-10 shadow-lg shadow-slate-200">
+    <p class="text-sm uppercase tracking-[0.2em] text-rose-500">About us</p>
+    <h1 class="mt-4 text-4xl font-semibold text-slate-900">Family care coordination designed for working professionals.</h1>
+    <p class="mt-4 max-w-2xl text-lg leading-8 text-slate-600">SaathCare was built to ease the stress of managing parental care from another city. Our mission is to help you feel supported while your parents stay connected to trusted local assistance.</p>
+  </div>
+
+  <div class="grid gap-8 lg:grid-cols-2">
+    <div class="rounded-3xl bg-slate-50 p-10 shadow-lg shadow-slate-200">
+      <h2 class="text-2xl font-semibold text-slate-900">Our promise</h2>
+      <p class="mt-4 text-slate-600">We promise a warm, simple and reliable care coordination experience that keeps your family informed without adding more travel or worry.</p>
+    </div>
+    <div class="rounded-3xl bg-white p-10 shadow-lg shadow-slate-200">
+      <h2 class="text-2xl font-semibold text-slate-900">Our approach</h2>
+      <ul class="mt-4 space-y-4 text-slate-600">
+        <li>Start with family needs, not medical jargon.</li>
+        <li>Match local help to the parent’s environment.</li>
+        <li>Keep communication clear, timely and kind.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rounded-3xl bg-white p-10 shadow-lg shadow-slate-200">
+    <h2 class="text-2xl font-semibold text-slate-900">Why early access matters</h2>
+    <p class="mt-4 leading-7 text-slate-600">This MVP is built to validate demand: we want to hear from families who need remote caregiving support now and help shape a service that works across Indian cities.</p>
+  </div>
+</section>
+{% endblock %}

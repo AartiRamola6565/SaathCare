@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}How it works | {{ brand.name }}{% endblock %}
+{% block content %}
+<section class="space-y-8 py-10">
+  <div class="rounded-3xl bg-white p-10 shadow-lg shadow-slate-200">
+    <p class="text-sm uppercase tracking-[0.2em] text-rose-500">How it works</p>
+    <h1 class="mt-4 text-4xl font-semibold text-slate-900">Simple support in four thoughtful steps.</h1>
+    <p class="mt-4 max-w-2xl text-lg leading-8 text-slate-600">SaathCare helps you build reliable care coordination for ageing parents across cities with a local support partner and remote updates.</p>
+  </div>
+
+  <div class="grid gap-6 lg:grid-cols-2">
+    <div class="rounded-3xl bg-slate-900 p-10 text-white">
+      <h2 class="text-2xl font-semibold">Step 1: Signup</h2>
+      <p class="mt-4 leading-7 text-slate-200">Tell us about your family, your parent’s city, and your primary concerns so we can create a caring plan.</p>
+    </div>
+    <div class="rounded-3xl bg-white p-10 shadow-lg shadow-slate-200">
+      <h2 class="text-2xl font-semibold text-slate-900">Step 2: Parent assessment</h2>
+      <p class="mt-4 leading-7 text-slate-600">We review local needs, medical requirements, movement support and emergency readiness before matching a care manager.</p>
+    </div>
+    <div class="rounded-3xl bg-white p-10 shadow-lg shadow-slate-200">
+      <h2 class="text-2xl font-semibold text-slate-900">Step 3: Care manager assignment</h2>
+      <p class="mt-4 leading-7 text-slate-600">A local coordinator is assigned to manage visits, appointments, medicines and trusted assistance.</p>
+    </div>
+    <div class="rounded-3xl bg-slate-900 p-10 text-white">
+      <h2 class="text-2xl font-semibold">Step 4: Ongoing coordination</h2>
+      <p class="mt-4 leading-7 text-slate-200">Receive progress updates, quick support for logistics, and remote assistance when urgent issues occur.</p>
+    </div>
+  </div>
+
+  <div class="rounded-3xl bg-white p-10 shadow-lg shadow-slate-200">
+    <h2 class="text-2xl font-semibold text-slate-900">What you get</h2>
+    <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+      <li class="rounded-3xl border border-slate-200 p-6">Local coordination for appointments and medicines.</li>
+      <li class="rounded-3xl border border-slate-200 p-6">Remote caregiver updates and family communication.</li>
+      <li class="rounded-3xl border border-slate-200 p-6">Emergency support guidance for city-based care.</li>
+      <li class="rounded-3xl border border-slate-200 p-6">Pilot pricing for early access families.</li>
+    </ul>
+  </div>
+</section>
+{% endblock %}
