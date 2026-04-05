@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Thank you | {{ brand.name }}{% endblock %}
+{% block content %}
+<section class="grid place-items-center py-20">
+  <div class="max-w-2xl rounded-3xl bg-white p-12 text-center shadow-lg shadow-slate-200">
+    <p class="text-sm uppercase tracking-[0.2em] text-rose-500">Thank you</p>
+    <h1 class="mt-6 text-4xl font-semibold text-slate-900">Your request is with us.</h1>
+    <p class="mt-6 text-lg leading-8 text-slate-600">We’ll review your details and reach out soon with the next steps. In the meantime, feel free to explore more or contact us directly.</p>
+    <div class="mt-10 flex flex-col gap-4 sm:flex-row sm:justify-center">
+      <a href="/" class="rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800">Back to home</a>
+      <a href="/contact" class="rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-50">Contact support</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

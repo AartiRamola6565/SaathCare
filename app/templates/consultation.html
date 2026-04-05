@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Book Consultation | {{ brand.name }}{% endblock %}
+{% block content %}
+<section class="grid gap-10 py-10 lg:grid-cols-[1.2fr_0.8fr]">
+  <div class="rounded-3xl bg-white p-10 shadow-lg shadow-slate-200">
+    <p class="text-sm uppercase tracking-[0.2em] text-rose-500">Consultation</p>
+    <h1 class="mt-4 text-4xl font-semibold text-slate-900">Book a free consultation with our care team.</h1>
+    <p class="mt-4 text-slate-600">Share a preferred time and parent location so we can connect you with the right remote care coordinator.</p>
+    <form action="/book-consultation" method="post" class="mt-8 space-y-6">
+      <input type="hidden" name="utm_source" value="{{ utm_source }}" />
+      <input type="hidden" name="honeypot" value="" />
+      <div class="grid gap-6 md:grid-cols-2">
+        <label class="block">
+          <span class="text-sm font-medium text-slate-700">Name</span>
+          <input type="text" name="name" required class="mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3" />
+        </label>
+        <label class="block">
+          <span class="text-sm font-medium text-slate-700">Phone</span>
+          <input type="text" name="phone" required class="mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3" />
+        </label>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2">
+        <label class="block">
+          <span class="text-sm font-medium text-slate-700">Email</span>
+          <input type="email" name="email" required class="mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3" />
+        </label>
+        <label class="block">
+          <span class="text-sm font-medium text-slate-700">Preferred time</span>
+          <input type="text" name="preferred_time" required placeholder="Morning / Evening" class="mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3" />
+        </label>
+      </div>
+      <label class="block">
+        <span class="text-sm font-medium text-slate-700">Parent city</span>
+        <input type="text" name="parent_city" required class="mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3" />
+      </label>
+      <label class="block">
+        <span class="text-sm font-medium text-slate-700">Note</span>
+        <textarea name="note" rows="4" class="mt-2 w-full rounded-3xl border border-slate-200 bg-slate-50 px-4 py-3"></textarea>
+      </label>
+      <button type="submit" class="inline-flex items-center justify-center rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800">Send consultation request</button>
+    </form>
+  </div>
+  <div class="rounded-3xl bg-slate-900 p-10 text-white">
+    <h2 class="text-2xl font-semibold">What to expect</h2>
+    <p class="mt-4 leading-7 text-slate-300">Our team will review your request and reach out with a care coordination conversation focused on your parent’s city and daily needs.</p>
+    <div class="mt-6 space-y-4 text-slate-200">
+      <p>• Quick care plan review</p>
+      <p>• Local support readiness</p>
+      <p>• Pilot pricing and availability</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

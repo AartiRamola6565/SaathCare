@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Terms of Service | {{ brand.name }}{% endblock %}
+{% block content %}
+<section class="space-y-8 py-10">
+  <div class="rounded-3xl bg-white p-10 shadow-lg shadow-slate-200">
+    <h1 class="text-4xl font-semibold text-slate-900">Terms of Service</h1>
+    <p class="mt-4 text-slate-600">These terms describe how SaathCare offers a remote care coordination MVP and how you can engage with our early access pilot.</p>
+  </div>
+  <div class="grid gap-6 rounded-3xl bg-white p-10 shadow-lg shadow-slate-200">
+    <div>
+      <h2 class="text-2xl font-semibold text-slate-900">Service scope</h2>
+      <p class="mt-3 text-slate-600">SaathCare provides care coordination support, not medical advice or treatment. We help organise appointments, local assistance and family communication.</p>
+    </div>
+    <div>
+      <h2 class="text-2xl font-semibold text-slate-900">No medical claims</h2>
+      <p class="mt-3 text-slate-600">We do not diagnose or provide clinical care. Always consult qualified medical professionals for health conditions.</p>
+    </div>
+    <div>
+      <h2 class="text-2xl font-semibold text-slate-900">Acceptance</h2>
+      <p class="mt-3 text-slate-600">By using SaathCare, you agree to our early access process and understand that offerings may evolve as we pilot the service.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block title %}Admin dashboard | {{ request.app.title }}{% endblock %}
+{% block content %}
+<section class="space-y-8 py-10">
+  <div class="flex flex-col gap-6 rounded-3xl bg-white p-8 shadow-lg shadow-slate-200 md:flex-row md:items-center md:justify-between">
+    <div>
+      <h1 class="text-3xl font-semibold text-slate-900">Admin dashboard</h1>
+      <p class="mt-2 text-sm text-slate-600">Review leads, consultations, and early demand insights.</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a href="/admin/export" class="rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">Export CSV</a>
+      <a href="/admin/logout" class="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-slate-50">Logout</a>
+    </div>
+  </div>
+
+  <div class="grid gap-6 lg:grid-cols-4">
+    <div class="rounded-3xl bg-slate-900 p-6 text-white">
+      <p class="text-sm uppercase tracking-[0.2em] text-slate-400">Total leads</p>
+      <p class="mt-4 text-3xl font-semibold">{{ total_leads }}</p>
+    </div>
+    <div class="rounded-3xl bg-slate-900 p-6 text-white">
+      <p class="text-sm uppercase tracking-[0.2em] text-slate-400">Consultations</p>
+      <p class="mt-4 text-3xl font-semibold">{{ consultations }}</p>
+    </div>
+    <div class="rounded-3xl bg-slate-900 p-6 text-white">
+      <p class="text-sm uppercase tracking-[0.2em] text-slate-400">Qualified</p>
+      <p class="mt-4 text-3xl font-semibold">{{ qualified }}</p>
+    </div>
+    <div class="rounded-3xl bg-slate-900 p-6 text-white">
+      <p class="text-sm uppercase tracking-[0.2em] text-slate-400">Conversion</p>
+      <p class="mt-4 text-3xl font-semibold">{{ conversion_rate }}</p>
+    </div>
+  </div>
+
+  <div class="rounded-3xl bg-white p-8 shadow-lg shadow-slate-200">
+    <form method="get" class="grid gap-6 md:grid-cols-4">
+      <input name="city" type="text" placeholder="City" value="{{ filters.city or '' }}" class="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3" />
+      <input name="concern" type="text" placeholder="Concern" value="{{ filters.concern or '' }}" class="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3" />
+      <select name="interest_type" class="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
+        <option value="">All interests</option>
+        <option value="early access" {% if filters.interest_type == 'early access' %}selected{% endif %}>Early access</option>
+        <option value="pilot" {% if filters.interest_type == 'pilot' %}selected{% endif %}>Pilot</option>
+        <option value="consultation" {% if filters.interest_type == 'consultation' %}selected{% endif %}>Consultation</option>
+      </select>
+      <button type="submit" class="rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800">Filter</button>
+    </form>
+  </div>
+
+  <div class="rounded-3xl bg-white p-8 shadow-lg shadow-slate-200 overflow-x-auto">
+    <table class="min-w-full text-left text-sm text-slate-600">
+      <thead>
+        <tr>
+          <th class="border-b px-4 py-3">Name</th>
+          <th class="border-b px-4 py-3">Interest</th>
+          <th class="border-b px-4 py-3">City</th>
+          <th class="border-b px-4 py-3">Status</th>
+          <th class="border-b px-4 py-3">Created</th>
+          <th class="border-b px-4 py-3"></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for lead in leads %}
+        <tr class="border-b hover:bg-slate-50">
+          <td class="px-4 py-3">{{ lead.name }}</td>
+          <td class="px-4 py-3">{{ lead.interest_type }}</td>
+          <td class="px-4 py-3">{{ lead.user_city }} → {{ lead.parent_city }}</td>
+          <td class="px-4 py-3">{{ lead.status }}</td>
+          <td class="px-4 py-3">{{ lead.created_at.strftime('%b %d, %Y') }}</td>
+          <td class="px-4 py-3"><a href="/admin/lead/{{ lead.id }}" class="text-rose-600 hover:underline">View</a></td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="6" class="px-4 py-8 text-center text-slate-500">No leads found. Adjust filters or add new submissions.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block title %}Waitlist | {{ brand.name }}{% endblock %}
+{% block content %}
+<section class="grid gap-10 py-10 lg:grid-cols-[1.3fr_0.7fr]">
+  <div class="rounded-3xl bg-white p-10 shadow-lg shadow-slate-200">
+    <p class="text-sm uppercase tracking-[0.2em] text-rose-500">Early access waitlist</p>
+    <h1 class="mt-4 text-4xl font-semibold text-slate-900">Reserve your place for pilot care coordination.</h1>
+    <p class="mt-4 text-slate-600">Help us understand your family’s needs so we can prioritise support in your parent’s city.</p>
+    <form action="/waitlist" method="post" class="mt-8 space-y-6">
+      <input type="hidden" name="utm_source" value="{{ utm_source }}" />
+      <input type="hidden" name="honeypot" value="" />
+      <div class="grid gap-6 md:grid-cols-2">
+        <label class="block">
+          <span class="text-sm font-medium text-slate-700">Your name</span>
+          <input type="text" name="name" required class="mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3" />
+        </label>
+        <label class="block">
+          <span class="text-sm font-medium text-slate-700">Email</span>
+          <input type="email" name="email" required class="mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3" />
+        </label>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2">
+        <label class="block">
+          <span class="text-sm font-medium text-slate-700">Phone</span>
+          <input type="text" name="phone" required class="mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3" />
+        </label>
+        <label class="block">
+          <span class="text-sm font-medium text-slate-700">Your city</span>
+          <input type="text" name="user_city" required class="mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3" />
+        </label>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2">
+        <label class="block">
+          <span class="text-sm font-medium text-slate-700">Parent's city</span>
+          <input type="text" name="parent_city" required class="mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3" />
+        </label>
+        <label class="block">
+          <span class="text-sm font-medium text-slate-700">Parent age range</span>
+          <select name="parent_age_range" required class="mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
+            <option value="60-69">60-69</option>
+            <option value="70-79">70-79</option>
+            <option value="80+">80+</option>
+          </select>
+        </label>
+      </div>
+      <label class="block">
+        <span class="text-sm font-medium text-slate-700">Biggest concern</span>
+        <textarea name="concern" rows="4" required class="mt-2 w-full rounded-3xl border border-slate-200 bg-slate-50 px-4 py-3"></textarea>
+      </label>
+      <div class="grid gap-6 md:grid-cols-2">
+        <label class="block">
+          <span class="text-sm font-medium text-slate-700">Interest type</span>
+          <select name="interest_type" required class="mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
+            <option value="early access">Early access</option>
+            <option value="pilot">Pilot</option>
+            <option value="consultation">Consultation</option>
+          </select>
+        </label>
+        <label class="block">
+          <span class="text-sm font-medium text-slate-700">Willing to pay</span>
+          <select name="willing_to_pay" class="mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
+            <option value="yes">Yes</option>
+            <option value="no" selected>No</option>
+          </select>
+        </label>
+      </div>
+      <button type="submit" class="inline-flex items-center justify-center rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800">Submit waitlist request</button>
+    </form>
+  </div>
+  <div class="rounded-3xl bg-slate-900 p-10 text-white">
+    <h2 class="text-2xl font-semibold">Why join now?</h2>
+    <p class="mt-4 leading-7 text-slate-300">Early access gives you priority updates, pilot pricing, and the first pick for local care support in your parent’s city.</p>
+    <div class="mt-6 space-y-4 text-slate-200">
+      <p>• We validate demand across Indian cities.</p>
+      <p>• Share your priorities and help shape the service.</p>
+      <p>• Get a care coordination path without leaving your work routine.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

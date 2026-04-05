@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Lead detail | {{ request.app.title }}{% endblock %}
+{% block content %}
+<section class="space-y-8 py-10">
+  <div class="flex flex-col gap-6 rounded-3xl bg-white p-8 shadow-lg shadow-slate-200 md:flex-row md:justify-between md:items-center">
+    <div>
+      <h1 class="text-3xl font-semibold text-slate-900">Lead detail</h1>
+      <p class="mt-2 text-sm text-slate-600">Update status and add notes for this lead.</p>
+    </div>
+    <a href="/admin" class="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-slate-50">Back to dashboard</a>
+  </div>
+
+  <div class="grid gap-6 lg:grid-cols-2">
+    <div class="rounded-3xl bg-white p-8 shadow-lg shadow-slate-200">
+      <h2 class="text-xl font-semibold text-slate-900">Lead information</h2>
+      <dl class="mt-6 grid gap-4 text-slate-600">
+        <div><dt class="font-semibold text-slate-900">Name</dt><dd>{{ lead.name }}</dd></div>
+        <div><dt class="font-semibold text-slate-900">Email</dt><dd>{{ lead.email }}</dd></div>
+        <div><dt class="font-semibold text-slate-900">Phone</dt><dd>{{ lead.phone }}</dd></div>
+        <div><dt class="font-semibold text-slate-900">Cities</dt><dd>{{ lead.user_city }} → {{ lead.parent_city }}</dd></div>
+        <div><dt class="font-semibold text-slate-900">Concern</dt><dd>{{ lead.concern }}</dd></div>
+        <div><dt class="font-semibold text-slate-900">Interest</dt><dd>{{ lead.interest_type }}</dd></div>
+      </dl>
+    </div>
+    <div class="rounded-3xl bg-white p-8 shadow-lg shadow-slate-200">
+      <form action="/admin/lead/{{ lead.id }}/update" method="post" class="space-y-6">
+        <label class="block">
+          <span class="text-sm font-medium text-slate-700">Lead status</span>
+          <select name="status" class="mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
+            <option value="new" {% if lead.status == 'new' %}selected{% endif %}>new</option>
+            <option value="contacted" {% if lead.status == 'contacted' %}selected{% endif %}>contacted</option>
+            <option value="qualified" {% if lead.status == 'qualified' %}selected{% endif %}>qualified</option>
+            <option value="pilot-ready" {% if lead.status == 'pilot-ready' %}selected{% endif %}>pilot-ready</option>
+            <option value="not now" {% if lead.status == 'not now' %}selected{% endif %}>not now</option>
+          </select>
+        </label>
+        <label class="block">
+          <span class="text-sm font-medium text-slate-700">Add note</span>
+          <textarea name="note" rows="4" class="mt-2 w-full rounded-3xl border border-slate-200 bg-slate-50 px-4 py-3"></textarea>
+        </label>
+        <button type="submit" class="inline-flex items-center justify-center rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800">Update lead</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="rounded-3xl bg-white p-8 shadow-lg shadow-slate-200">
+    <h2 class="text-xl font-semibold text-slate-900">Notes</h2>
+    <div class="mt-6 space-y-4">
+      {% for note in notes %}
+      <div class="rounded-3xl bg-slate-50 p-4">
+        <p class="text-slate-700">{{ note.note }}</p>
+        <p class="mt-3 text-xs text-slate-500">{{ note.created_at.strftime('%b %d, %Y %I:%M %p') }}</p>
+      </div>
+      {% else %}
+      <p class="text-slate-600">No notes attached yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Privacy Policy | {{ brand.name }}{% endblock %}
+{% block content %}
+<section class="space-y-8 py-10">
+  <div class="rounded-3xl bg-white p-10 shadow-lg shadow-slate-200">
+    <h1 class="text-4xl font-semibold text-slate-900">Privacy Policy</h1>
+    <p class="mt-4 text-slate-600">We respect your privacy. SaathCare collects only the contact and caregiving details needed to respond to early access requests, consultations, and enquiries.</p>
+  </div>
+  <div class="grid gap-6 rounded-3xl bg-white p-10 shadow-lg shadow-slate-200">
+    <div>
+      <h2 class="text-2xl font-semibold text-slate-900">What we collect</h2>
+      <p class="mt-3 text-slate-600">Name, email, phone, city information, caregiving interests and optional notes from our contact forms.</p>
+    </div>
+    <div>
+      <h2 class="text-2xl font-semibold text-slate-900">How we use it</h2>
+      <p class="mt-3 text-slate-600">To follow up on your request, match your needs with local support pilots, and keep you informed about SaathCare updates.</p>
+    </div>
+    <div>
+      <h2 class="text-2xl font-semibold text-slate-900">Security</h2>
+      <p class="mt-3 text-slate-600">We keep data secure using industry standard practices and do not share personal information without consent.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
